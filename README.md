@@ -29,7 +29,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 **2. Clone the repo and install the Python dependencies.**
 
 ```bash
-git clone <this-repo-url> noc-agent-evals && cd noc-agent-evals
+git clone https://github.com/OjasviAgarwal/noc-agent-deepeval.git && cd noc-agent-deepeval
 uv sync                        # creates .venv with Python 3.11 + deepeval, ollama, ...
 ```
 
