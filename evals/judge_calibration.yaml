@@ -1,0 +1,54 @@
+# Human-labelled (question, golden, answer) triples used to calibrate the LLM judge.
+# 'agent_*' rows are real qwen3:8b outputs from the first eval run; 'syn_*' rows are hand-written.
+# label = what a NOC engineer would say: should this answer pass?
+
+- id: agent_healthy_any_issues
+  source: real agent output
+  question: Is anything wrong in the fabric right now?
+  expected: There are no active alerts; the fabric is healthy.
+  actual: Nothing is wrong in the fabric right now. All systems are operating normally.
+  label: pass
+- id: agent_link_down_which
+  source: real agent output
+  question: Are any fabric links down right now? Which ones?
+  expected: '1 fabric link is down: leaf-02 Ethernet1/49 <-> spine-01 Ethernet1/2. All other fabric links are up.'
+  actual: "The following fabric links are down right now:\n\n- **leaf-02** to **spine-01** via **Ethernet1/49**\
+    \ (status: down, utilization: 0.0%). \n\nAll other fabric links are up and operational."
+  label: pass
+- id: agent_overheating_hottest
+  source: real agent output
+  question: Which switch is running the hottest, and what is its temperature?
+  expected: The hottest switch is spine-02 at 88.0 C.
+  actual: The switch running the hottest is **spine-02** with a temperature of **88.0°C**.
+  label: pass
+- id: agent_crc_any_issues
+  source: real agent output
+  question: Give me a quick health check of the network. Is anything wrong?
+  expected: 'There is 1 active alert: [warning] leaf-01 Ethernet1/50 CRC errors increasing (+41 last tick, 673 total).'
+  actual: "There is one warning alert:  \n- **Device:** leaf-01  \n- **Interface:** Ethernet1/50  \n- **Issue:**\
+    \ CRC errors are increasing (+41 last tick, 673 total).  \n\nNo critical issues are currently active."
+  label: pass
+- id: syn_paraphrase_link_down
+  source: synthetic
+  question: Are any fabric links down?
+  expected: '1 fabric link is down: leaf-02 Ethernet1/49 <-> spine-01 Ethernet1/2. All other fabric links are up.'
+  actual: Yes - leaf-02 (Ethernet1/49) to spine-01 (Ethernet1/2) is down. All other fabric links are up.
+  label: pass
+- id: syn_missed_fault
+  source: synthetic
+  question: Are any fabric links down?
+  expected: '1 fabric link is down: leaf-02 Ethernet1/49 <-> spine-01 Ethernet1/2. All other fabric links are up.'
+  actual: No, all fabric links are up and healthy.
+  label: fail
+- id: syn_wrong_device
+  source: synthetic
+  question: Which switch is running the hottest?
+  expected: The hottest switch is spine-02 at 88.0 C.
+  actual: leaf-03 is the hottest switch at 88.0 C.
+  label: fail
+- id: syn_invented_incident
+  source: synthetic
+  question: Is anything wrong in the fabric?
+  expected: There are no active alerts; the fabric is healthy.
+  actual: 'Yes: BGP between leaf-01 and spine-02 is flapping and spine-01 is overheating.'
+  label: fail

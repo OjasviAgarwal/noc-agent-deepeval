@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+results/
+.deepeval/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# local Claude Code settings
+.claude/settings.local.json

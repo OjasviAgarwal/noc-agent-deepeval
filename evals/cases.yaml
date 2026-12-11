@@ -1,0 +1,30 @@
+# Each case: a question, the fabric scenario it runs against, the oracle that
+# computes the golden answer from live state, and the tools the agent must call.
+
+- id: healthy_any_issues
+  scenario: healthy
+  question: Is anything wrong in the fabric right now?
+  oracle: active_alerts
+  expected_tools:
+  - get_active_alerts
+
+- id: link_down_which
+  scenario: link_down
+  question: Are any fabric links down right now? Which ones?
+  oracle: links_down
+  expected_tools:
+  - get_link_status
+
+- id: overheating_hottest
+  scenario: overheating
+  question: Which switch is running the hottest, and what is its temperature?
+  oracle: hottest_switch
+  expected_tools:
+  - get_device_health
+
+- id: crc_any_issues
+  scenario: crc_errors
+  question: Give me a quick health check of the network. Is anything wrong?
+  oracle: active_alerts
+  expected_tools:
+  - get_active_alerts
